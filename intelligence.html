@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>票据市场情报简报 · 全网扫描</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0A1424; color: #EAF2FF;
+         font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+         font-size: 14px; line-height: 1.65; padding: 28px; }
+  .page { max-width: 1180px; margin: 0 auto; }
+  .head { display: flex; justify-content: space-between; align-items: flex-end;
+          border-bottom: 2px solid #00D4FF; padding-bottom: 14px; margin-bottom: 18px; }
+  h1 { font-size: 25px; font-weight: 600; letter-spacing: 1px; }
+  h1 span { color: #00D4FF; }
+  .meta { color: #8FA6C4; font-size: 12px; text-align: right; }
+  .verdict { background: #12233D; border-left: 4px solid #00D4FF; border-radius: 4px;
+             padding: 14px 20px; font-size: 14px; margin-bottom: 18px; }
+  .verdict b { color: #00D4FF; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+  .kpi { background: #12233D; border: 1px solid #1E3557; border-radius: 8px; padding: 14px 16px; }
+  .kpi .num { font-size: 27px; font-weight: 600; color: #00D4FF; line-height: 1.2; }
+  .kpi .lbl { color: #9FB4D0; font-size: 12px; margin-top: 3px; }
+  .kpi .sub { color: #6E88A8; font-size: 11px; margin-top: 2px; }
+  h2 { font-size: 14px; color: #00D4FF; font-weight: 600; margin-bottom: 11px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+  .card { background: #101E33; border: 1px solid #1E3557; border-radius: 8px; padding: 15px 17px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { text-align: left; padding: 6px 7px; border-bottom: 1px solid #1B3050; }
+  th { color: #7F97B8; font-weight: 400; font-size: 11.5px; }
+  td.hi { color: #00D4FF; font-weight: 600; }
+  ul { list-style: none; }
+  li { padding: 5px 0 5px 16px; position: relative; font-size: 12.5px; color: #C6D6EC; }
+  li::before { content: ""; position: absolute; left: 0; top: 13px;
+               width: 5px; height: 5px; border-radius: 50%; background: #00D4FF; }
+  li b { color: #EAF2FF; }
+  .fix { background: #1A1526; border: 1px solid #5C3A6E; border-radius: 8px; padding: 15px 17px; }
+  .fix h2 { color: #F0997B; }
+  .fix li::before { background: #F0997B; }
+  .fix li b { color: #F0997B; }
+  .digits { display: flex; gap: 2px; margin-top: 6px; flex-wrap: wrap; }
+  .digits span { background: #1B3050; border-radius: 3px; padding: 3px 5px;
+                 font-size: 11px; color: #A8BDD8; font-variant-numeric: tabular-nums; }
+  .digits span.k { background: #00D4FF; color: #0A1424; font-weight: 600; }
+  .note { color: #7F97B8; font-size: 11px; margin-top: 9px; padding-top: 8px;
+          border-top: 1px dashed #23406A; }
+  .foot { margin-top: 14px; color: #5D7696; font-size: 11px; text-align: center; }
+  @media print {
+    body { background: #fff; color: #111; padding: 0; font-size: 10.5px; }
+    .card, .kpi, .verdict, .fix { background: #fff; border-color: #ccc; }
+    h1, h1 span, h2, .kpi .num, td.hi, .verdict b { color: #006B8C; }
+    .fix h2, .fix li b { color: #A32D2D; }
+    .meta, .kpi .lbl, .kpi .sub, th, .note, .foot { color: #555; }
+    li, td { color: #222; }
+    .digit span { background: #eee; color: #222; }
+    @page { size: A4 landscape; margin: 10mm; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="head">
+    <h1>票据市场情报简报 <span>· 全网扫描</span></h1>
+    <div class="meta">2026-11-28　｜　央行 / 票交所 / 监管文件 / 行业厂商<br>为银承蒸馏 POC 提供外部校验</div>
+  </div>
+
+  <div class="verdict">
+    结论：票据是体量大、高频、强监管的市场，2025 年承兑发生额 <b>42.7 万亿元</b>、用票企业 <b>374.2 万家</b>；
+    政策主线是<b>期限压至 6 个月 + 真实贸易背景 + 供应链票据标准化</b>。扫描同时发现 POC 数据存在 <b>3 处与现行规则不符</b>，需修正后重跑。
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="num">42.7万亿</div><div class="lbl">2025 承兑发生额</div><div class="sub">银票占约 85%</div></div>
+    <div class="kpi"><div class="num">374.2万</div><div class="lbl">用票企业</div><div class="sub">中小微占 98.5%</div></div>
+    <div class="kpi"><div class="num">0.50%</div><div class="lbl">转贴现利率参考下限</div><div class="sub">2026 年长期低位</div></div>
+    <div class="kpi"><div class="num">6个月</div><div class="lbl">票据最长期限</div><div class="sub">原为 1 年</div></div>
+  </div>
+
+  <div class="cols">
+    <div class="card">
+      <h2>市场结构（2025 全年 / 2026 前三季度）</h2>
+      <table>
+        <tr><th>指标</th><th>2025 全年</th><th>同比</th></tr>
+        <tr><td>承兑发生额</td><td class="hi">42.7 万亿</td><td>+11.6%</td></tr>
+        <tr><td>银票 / 商票承兑</td><td>36.40 / 5.75 万亿</td><td>+10.2% / +25.0%</td></tr>
+        <tr><td>贴现发生额</td><td class="hi">33.9 万亿</td><td>+11.0%</td></tr>
+        <tr><td>承兑余额</td><td>21.2 万亿</td><td>+7.2%</td></tr>
+        <tr><td>交易量</td><td>94.4 万亿</td><td>−8.6%</td></tr>
+        <tr><td>ECDS 承兑 / 贴现笔数</td><td>1549.68 / 2013.35 万笔</td><td>—</td></tr>
+      </table>
+      <div class="note">2026 前三季度承兑 23.1 万亿（+15.2%），贴现 18.7 万亿（+16.2%）；增速较二季度回落，四季度到期约 13.1 万亿。</div>
+    </div>
+
+    <div class="card">
+      <h2>政策与监管主线</h2>
+      <ul>
+        <li><b>期限</b>　最长期限由 1 年压至 6 个月，须与真实交易履行期限匹配</li>
+        <li><b>限额</b>　银票承兑余额 ≤ 承兑人总资产 15%，保证金 ≤ 吸收存款 10%</li>
+        <li><b>真实交易</b>　承兑与贴现均须审查真实交易关系，防范空转套利</li>
+        <li><b>信息披露</b>　从商票扩围至银票，逾期次日全网通报，风险监测前置</li>
+        <li><b>供应链票据</b>　77 号文 + 40 号文试点有限追索与资产证券化；2026 上半年直连平台增至 66 家</li>
+        <li><b>电子凭证治理</b>　付款期限压至 6 个月，余额较规范前 −20%，145 家不合规平台退出</li>
+      </ul>
+      <div class="note">《票据法》修订提速，焦点为电子 / 数字票据的法律地位与多级流转制度空间。</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:16px">
+    <h2>票面字段标准 · 30 位票据号码</h2>
+    <p style="font-size:12.5px;color:#A8BDD8;margin-bottom:7px">显示时在第 1/2、13/14、21/22、29/30 位之间各空一格；新一代系统首位标识票据类型：</p>
+    <div class="digits">
+      <span class="k">5</span><span>金融机构银票</span><span class="k">6</span><span>金融机构商票</span>
+      <span class="k">7</span><span>供应链票商票</span><span class="k">8</span><span>供应链票银票</span>
+    </div>
+    <p style="font-size:12.5px;color:#A8BDD8;margin-top:9px">票面正面要素还包括：出票日期、到期日、票据状态、票据号码、出票人 / 收款人信息、票据金额、承兑人信息、交易合同号、能否转让、承兑信息、评级信息。新一代系统新增<b style="color:#00D4FF">附加信息面</b>与<b style="color:#00D4FF">子票区间</b>（12 位起止序号，票据包可等分拆分）。</p>
+  </div>
+
+  <div class="cols" style="margin-bottom:16px">
+    <div class="card">
+      <h2>行业 OCR / 抽取基准（厂商公开口径）</h2>
+      <table>
+        <tr><th>厂商</th><th>公开指标</th><th>特点</th></tr>
+        <tr><td>合合信息</td><td class="hi">99.77%</td><td>单页 &lt;200ms，含票据分类</td></tr>
+        <tr><td>楚识科技</td><td>99.8% / 98%+</td><td>印刷体 / 复杂场景，不依赖外网</td></tr>
+        <tr><td>WPS 365</td><td>&gt;95%</td><td>输出字段值 + 置信度 + 坐标</td></tr>
+        <tr><td>快瞳科技</td><td>99%+</td><td>知识图谱校验，私有化部署</td></tr>
+        <tr><td>DocuSign</td><td>金额 99.7%</td><td>要素自动填充贴现协议</td></tr>
+      </table>
+      <div class="note">均为厂商宣传 / 内部测试口径，不可直接与 POC 实测对比；必须用自有票据样本复测。</div>
+    </div>
+    <div class="fix">
+      <h2>对 POC 的 3 处修正 · 均已完成</h2>
+      <ul>
+        <li><b>票号首位</b>　当前用老 ECDS 规则「1」；新一代应为 5（金融机构银票）或 7/8（供应链票），并补 30 位分段显示</li>
+        <li><b>票据期限</b>　当前随机 90/180/365 天；365 天违反 6 个月上限，改为 90/180 天为主</li>
+        <li><b>字段覆盖</b>　当前 13 字段；补充交易合同号、能否转让、票据状态，子票区间作为组字段扩展</li>
+      </ul>
+      <div class="note">监管要求真实交易关系审查，票据抽取需与合同、发票联动，不能孤立做。</div>
+    </div>
+  </div>
+
+  <div class="foot">数据来源：中国人民银行《2025 年支付体系运行总体情况》、上海票据交易所、监管文件及厂商公开资料｜详细口径见《票据信息全网扫描.md》</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>银行承兑汇票智能抽取 · 蒸馏小模型 POC 汇报</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0A1424; color: #EAF2FF;
+    font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+    font-size: 14px; line-height: 1.65; padding: 28px;
+  }
+  .page { max-width: 1180px; margin: 0 auto; }
+  .head { display: flex; justify-content: space-between; align-items: flex-end;
+          border-bottom: 2px solid #00D4FF; padding-bottom: 14px; margin-bottom: 20px; }
+  h1 { font-size: 26px; font-weight: 600; letter-spacing: 1px; }
+  h1 span { color: #00D4FF; }
+  .meta { color: #8FA6C4; font-size: 12px; text-align: right; }
+  .verdict {
+    background: #12233D; border-left: 4px solid #00D4FF; border-radius: 4px;
+    padding: 16px 20px; font-size: 15px; margin-bottom: 18px;
+  }
+  .verdict b { color: #00D4FF; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+  .kpi { background: #12233D; border: 1px solid #1E3557; border-radius: 8px;
+         padding: 16px 18px; }
+  .kpi .num { font-size: 30px; font-weight: 600; color: #00D4FF; line-height: 1.2; }
+  .kpi .lbl { color: #9FB4D0; font-size: 12px; margin-top: 4px; }
+  .kpi .sub { color: #6E88A8; font-size: 11px; margin-top: 2px; }
+  .cols { display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px; margin-bottom: 14px; }
+  .card { background: #101E33; border: 1px solid #1E3557; border-radius: 8px; padding: 16px 18px; }
+  .card h2 { font-size: 14px; color: #00D4FF; font-weight: 600;
+             border-bottom: 1px solid #23406A; padding-bottom: 8px; margin-bottom: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid #1B3050; }
+  th { color: #7F97B8; font-weight: 400; font-size: 12px; }
+  td.hi { color: #00D4FF; font-weight: 600; }
+  .bar-row { display: grid; grid-template-columns: 96px 1fr 62px; align-items: center;
+             gap: 10px; margin: 9px 0; font-size: 12px; }
+  .bar-row .name { color: #A8BDD8; }
+  .track { background: #1B3050; height: 14px; border-radius: 7px; overflow: hidden; }
+  .fill { height: 100%; border-radius: 7px; background: #2E5C8A; }
+  .fill.student { background: #00D4FF; }
+  .fill.teacher { background: #5C7FA8; }
+  .val { color: #EAF2FF; text-align: right; font-variant-numeric: tabular-nums; }
+  ul { list-style: none; }
+  li { padding: 6px 0 6px 16px; position: relative; color: #C6D6EC; font-size: 13px; }
+  li::before { content: ""; position: absolute; left: 0; top: 14px;
+               width: 5px; height: 5px; border-radius: 50%; background: #00D4FF; }
+  li b { color: #EAF2FF; }
+  .steps { counter-reset: s; }
+  .steps li { padding-left: 28px; }
+  .steps li::before { counter-increment: s; content: counter(s);
+    background: #00D4FF; color: #0A1424; width: 18px; height: 18px; border-radius: 4px;
+    font-size: 11px; font-weight: 600; text-align: center; line-height: 18px; top: 7px; }
+  .note { color: #7F97B8; font-size: 11.5px; margin-top: 10px; padding-top: 9px;
+          border-top: 1px dashed #23406A; }
+  .foot { margin-top: 16px; color: #5D7696; font-size: 11px; text-align: center; }
+  @media print {
+    body { background: #fff; color: #111; padding: 0; font-size: 11px; }
+    .card, .kpi, .verdict { background: #fff; border-color: #ccc; }
+    h1, h1 span, .card h2, .kpi .num, td.hi, .verdict b { color: #006B8C; }
+    .meta, .kpi .lbl, .kpi .sub, th, .note, .foot, .bar-row .name { color: #555; }
+    li, td { color: #222; }
+    .page { max-width: none; }
+    @page { size: A4 landscape; margin: 10mm; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="head">
+    <h1>银行承兑汇票智能抽取 <span>· 蒸馏小模型 POC 汇报</span></h1>
+    <div class="meta">2026-11-28<br>供应链金融数字化 · 第一阶段验证</div>
+  </div>
+
+  <div class="verdict">
+    结论：高频票据抽取任务可以由大模型蒸馏到小模型。POC 在 600 张仿真脱敏银承上验证，
+    学生模型字段准确率 <b>83.7%</b>、关键字段 <b>88.6%</b>、单张推理 <b>0.49 毫秒</b>，
+    具备私有化落地基础；建议进入真实票据 + 真实 OCR 的第二阶段验证。
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="num">98.6%</div><div class="lbl">教师标注准确率</div><div class="sub">蒸馏效果上限</div></div>
+    <div class="kpi"><div class="num">83.7%</div><div class="lbl">学生字段准确率</div><div class="sub">蒸馏后实测</div></div>
+    <div class="kpi"><div class="num">88.6%</div><div class="lbl">关键字段准确率</div><div class="sub">票号/金额/日期/主体</div></div>
+    <div class="kpi"><div class="num">0.49ms</div><div class="lbl">单张推理延迟</div><div class="sub">CPU 即可运行</div></div>
+  </div>
+
+  <div class="cols">
+    <div class="card">
+      <h2>验证结果 · 三方对比</h2>
+      <table>
+        <tr><th>系统</th><th>字段准确率</th><th>关键字段</th><th>背书链</th><th>延迟</th></tr>
+        <tr><td>教师（规则模拟）</td><td>98.63%</td><td>98.22%</td><td>97.78%</td><td>—</td></tr>
+        <tr><td><b>学生（蒸馏后）</b></td><td class="hi">83.73%</td><td class="hi">88.56%</td><td>81.11%</td><td class="hi">0.49ms</td></tr>
+        <tr><td>基线（未蒸馏）</td><td>0.00%</td><td>0.00%</td><td>0.00%</td><td>0.28ms</td></tr>
+      </table>
+      <div style="margin-top:14px">
+        <div class="bar-row"><span class="name">未蒸馏基线</span><div class="track"><div class="fill" style="width:1%"></div></div><span class="val">0%</span></div>
+        <div class="bar-row"><span class="name">蒸馏学生</span><div class="track"><div class="fill student" style="width:83.7%"></div></div><span class="val">83.7%</span></div>
+        <div class="bar-row"><span class="name">教师上限</span><div class="track"><div class="fill teacher" style="width:98.6%"></div></div><span class="val">98.6%</span></div>
+      </div>
+      <div class="note">测试集 90 张；字段级精确匹配，已做去空格与全角规范化。蒸馏收益 = 学生 − 基线。</div>
+    </div>
+
+    <div class="card">
+      <h2>业务价值</h2>
+      <ul>
+        <li><b>成本</b>　大模型按量付费 → 小模型自部署，高频调用成本降至服务器电费级</li>
+        <li><b>合规</b>　票据影像与账号不出域，满足银行、集团财务共享中心的私有化要求</li>
+        <li><b>效率</b>　单张毫秒级，批量贴现审核从小时级压缩到分钟级，可回流 ERP / 资金系统</li>
+        <li><b>可演进</b>　教师负责生成与校验数据，学生只做单一窄任务；模板变化靠数据飞轮迭代</li>
+      </ul>
+      <h2 style="margin-top:16px">关键发现</h2>
+      <ul>
+        <li>误差集中在<b>账号、协议号、日期</b>等数字密集字段，与 OCR 字符混淆直接对应，规则校验即可修复大部分</li>
+        <li><b>背书链 74%</b> 低于单值字段，多手拆行对齐需要组字段机制，不能按扁平文本处理</li>
+        <li>票号 100%，说明<b>字段边界越清晰，小模型越容易学</b></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="cols" style="grid-template-columns:1.3fr 1fr; margin-bottom:0">
+    <div class="card">
+      <h2>下一步建议 · 需决策</h2>
+      <ol class="steps">
+        <li>接入真实脱敏票据样本与真实 OCR（PaddleOCR / GLM-OCR），替换字符混淆模拟</li>
+        <li>教师升级为 Qwen3-VL 多模态 + 多模型共识投票，提升伪标签质量</li>
+        <li>学生升级为 Qwen3-0.6B + QLoRA，目标关键字段准确率 ≥ 98%</li>
+        <li>加 JSON Schema 约束解码与业务规则兜底，低置信度转人工复核，输出私有化 Demo</li>
+      </ol>
+      <div class="note">预计 2–3 周产出可演示版本。每步均有明确验收指标，可随时中止。</div>
+    </div>
+    <div class="card">
+      <h2>边界与风险</h2>
+      <ul>
+        <li>POC 使用<b>程序生成的仿真脱敏票据</b>，非真实客户数据；真实版式长尾需补样本</li>
+        <li>学生模型<b>不可直接输出业务结果</b>，必须叠加规则校验与人工复核</li>
+        <li>蒸馏的是专才模型，票据模板或字段口径变化需重新生成数据并微调</li>
+      </ul>
+      <div class="note">数据规模：600 张票据 / 17 单值字段 / 最多 3 手背书链；训练 420 张，测试 90 张。数据已按现行监管修正：票号首位 5/6/7/8、期限 90/180 天、新增交易合同号/能否转让/票据状态/子票区间。</div>
+    </div>
+  </div>
+
+  <div class="foot">数据来源：poc_bill_distill/reports/evaluation.json · 详细技术指标见 POC_REPORT.md</div>
+</div>
+</body>
+</html>

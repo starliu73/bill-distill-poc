@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>银行承兑汇票蒸馏小模型 · 应用场景</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0A1424; color: #EAF2FF;
+         font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+         font-size: 14px; line-height: 1.65; padding: 28px; }
+  .page { max-width: 1180px; margin: 0 auto; }
+  .head { display: flex; justify-content: space-between; align-items: flex-end;
+          border-bottom: 2px solid #00D4FF; padding-bottom: 14px; margin-bottom: 18px; }
+  h1 { font-size: 25px; font-weight: 600; letter-spacing: 1px; }
+  h1 span { color: #00D4FF; }
+  .meta { color: #8FA6C4; font-size: 12px; text-align: right; }
+  .verdict { background: #12233D; border-left: 4px solid #00D4FF; border-radius: 4px;
+             padding: 14px 20px; font-size: 14px; margin-bottom: 18px; }
+  .verdict b { color: #00D4FF; }
+  h2 { font-size: 14px; color: #00D4FF; font-weight: 600; margin-bottom: 12px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
+  .grid4 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 9px; margin-bottom: 18px; }
+  .card { background: #101E33; border: 1px solid #1E3557; border-radius: 8px; padding: 14px 16px; }
+  .card h3 { font-size: 14px; color: #EAF2FF; font-weight: 600; margin-bottom: 8px; }
+  .card .tag { display: inline-block; font-size: 11px; color: #00D4FF;
+               border: 1px solid #00D4FF; border-radius: 3px; padding: 0 6px; margin-bottom: 8px; }
+  .card p { font-size: 12.5px; color: #A8BDD8; margin: 3px 0; }
+  .card p b { color: #EAF2FF; }
+  .card .gain { color: #00D4FF; font-size: 12.5px; margin-top: 8px; }
+  .step { background: #12233D; border: 1px solid #1E3557; border-top: 3px solid #00D4FF;
+          border-radius: 6px; padding: 12px 10px; min-height: 124px; }
+  .step .n { font-size: 11px; color: #00D4FF; }
+  .step .t { font-size: 13px; color: #EAF2FF; font-weight: 600; margin: 5px 0 7px; }
+  .step .d { font-size: 11.5px; color: #9FB4D0; line-height: 1.5; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  ul { list-style: none; }
+  li { padding: 6px 0 6px 18px; position: relative; font-size: 13px; color: #C6D6EC; }
+  li::before { content: ""; position: absolute; left: 0; top: 14px;
+               width: 5px; height: 5px; border-radius: 50%; background: #00D4FF; }
+  .no li::before { background: #E24B4A; }
+  .card h3.no { color: #F09595; }
+  .note { color: #7F97B8; font-size: 11.5px; margin-top: 10px; padding-top: 9px;
+          border-top: 1px dashed #23406A; }
+  .foot { margin-top: 16px; color: #5D7696; font-size: 11px; text-align: center; }
+  @media print {
+    body { background: #fff; color: #111; padding: 0; font-size: 11px; }
+    .card, .step, .verdict { background: #fff; border-color: #ccc; }
+    h1, h1 span, h2, .card .gain, .step .n, .verdict b { color: #006B8C; }
+    .meta, p, .step .d, .note, .foot { color: #444; }
+    li, .card h3, .step .t { color: #222; }
+    .step { border-top-color: #006B8C; }
+    @page { size: A4 landscape; margin: 10mm; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="head">
+    <h1>银行承兑汇票智能抽取 <span>· 应用场景</span></h1>
+    <div class="meta">蒸馏小模型 POC · 场景补充页<br>2026-11-28</div>
+  </div>
+
+  <div class="verdict">
+    场景选择原则：<b>高频、结构化、数据不出域</b>的环节交给蒸馏小模型；开放式判断和合规决策留给大模型或人工。
+    小模型不是替代专家，而是把专家从重复录入里解放出来。
+  </div>
+
+  <h2>四类机构场景</h2>
+  <div class="grid2">
+    <div class="card">
+      <span class="tag">银行票据中心</span>
+      <h3>贴现与承兑审核</h3>
+      <p>触发点：日均数百张汇票批量解析、自动台账生成、到期托收提醒</p>
+      <p>交付物：字段级结构化结果 + 票据台账 + 风险预警清单</p>
+      <p class="gain">收益：贴现审批小时级 → 分钟级，托收遗漏率趋零</p>
+    </div>
+    <div class="card">
+      <span class="tag">集团财务共享</span>
+      <h3>成员单位票据集中管理</h3>
+      <p>触发点：多主体票据全量识别入库、内部结算对账、资金计划汇总</p>
+      <p>交付物：统一票据池台账 + 字段级审计底稿</p>
+      <p class="gain">收益：资金可视率 &lt;60% → &gt;95%，人工对账工作量 −70%</p>
+    </div>
+    <div class="card">
+      <span class="tag">供应链金融平台</span>
+      <h3>融资准入与贸易背景核验</h3>
+      <p>触发点：银承与合同、发票联动解析；连续背书链核验、承兑人授信匹配、重复融资预警</p>
+      <p>交付物：融资审核结构化数据包 + 黑名单/额度匹配结果</p>
+      <p class="gain">收益：单笔审核 2 天 → 4 小时，撮合量显著提升</p>
+    </div>
+    <div class="card">
+      <span class="tag">审计与监管</span>
+      <h3>全量核查与报送</h3>
+      <p>触发点：票据与账面交叉比对、背书连续性核查、反洗钱筛查、监管统计报送</p>
+      <p>交付物：字段级审计底稿 + 异常清单</p>
+      <p class="gain">收益：抽样测试 → 全量测试，现场工时 −40%</p>
+    </div>
+  </div>
+
+  <h2>票据全生命周期 · 小模型介入点</h2>
+  <div class="grid4">
+    <div class="step"><div class="n">01</div><div class="t">签收录入</div><div class="d">影像结构化、票面要素抽取、自动建台账</div></div>
+    <div class="step"><div class="n">02</div><div class="t">准入核验</div><div class="d">贸易背景真实性、承兑人授信与黑名单匹配</div></div>
+    <div class="step"><div class="n">03</div><div class="t">背书拆分</div><div class="d">多手背书按序拆行、签章状态与连续性核查</div></div>
+    <div class="step"><div class="n">04</div><div class="t">资金入账</div><div class="d">结果回流 ERP / 资金系统、到期托收提醒</div></div>
+    <div class="step"><div class="n">05</div><div class="t">审计留痕</div><div class="d">字段级底稿生成、全量交叉比对、异常预警</div></div>
+  </div>
+
+  <h2>适配边界</h2>
+  <div class="split">
+    <div class="card">
+      <h3>适合蒸馏到小模型</h3>
+      <ul>
+        <li>票面要素批量抽取：票号、金额、日期、收付款人</li>
+        <li>多手背书链结构化拆分与顺序对齐</li>
+        <li>格式校验：账号纯数字、金额大小写一致、日期合理性</li>
+        <li>端侧或私有化部署下的高频调用，毫秒级响应</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 class="no">不适合 / 需兜底</h3>
+      <ul class="no">
+        <li>贸易背景真实性等开放式合规判断</li>
+        <li>异常票据、异形粘单、严重遮挡的疑难样本</li>
+        <li>低置信度结果：必须转人工复核，不可直出</li>
+        <li>模板口径变化时，需重新生成数据并微调</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="foot">数据来源：公开行业实践案例 + 本 POC 实测结果；收益数字为行业参考值，具体以客户实际测算为准</div>
+</div>
+</body>
+</html>
